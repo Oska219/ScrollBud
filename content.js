@@ -46,28 +46,6 @@ function setupEventListeners() {
     const dirBtn = document.getElementById('scrollbud-dir');
     const minimizeBtn = document.getElementById('scrollbud-minimize');
 
-    // Dragging logic
-    header.addEventListener('mousedown', (e) => {
-        isDragging = true;
-        widgetOffset.x = e.clientX - widget.getBoundingClientRect().left;
-        widgetOffset.y = e.clientY - widget.getBoundingClientRect().top;
-
-        // Prevent default to avoid text selection inside the widget
-        e.preventDefault();
-    });
-
-    document.addEventListener('mousemove', (e) => {
-        if (isDragging) {
-            widget.style.left = (e.clientX - widgetOffset.x) + 'px';
-            widget.style.top = (e.clientY - widgetOffset.y) + 'px';
-            widget.style.right = 'auto'; // Clear 'right' property once dragged
-        }
-    });
-
-    document.addEventListener('mouseup', () => {
-        isDragging = false;
-    });
-
     // Controls
     toggleBtn.addEventListener('click', toggleScroll);
 
@@ -178,20 +156,31 @@ function scrollStep(timestamp) {
     requestAnimationFrame(scrollStep);
 }
 
-function loadSettings() {
-    chrome.storage.sync.get(['scrollbudSpeed'], (result) => {
-        if (result.scrollbudSpeed) {
-            updateSpeed(result.scrollbudSpeed);
-        }
-    });
-}
-
 // Listen for messages from popup
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     if (request.type === 'UPDATE_SETTINGS') {
         if (request.speed) updateSpeed(request.speed);
+        if (request.visible !== undefined) updateVisibility(request.visible);
     }
 });
 
+function updateVisibility(visible) {
+    const widget = document.getElementById('scrollbud-widget');
+    if (widget) {
+        widget.style.display = visible ? 'flex' : 'none';
+    }
+}
+
 // Initialize
 createWidget();
+
+function loadSettings() {
+    chrome.storage.sync.get(['scrollbudSpeed', 'scrollbudVisible'], (result) => {
+        if (result.scrollbudSpeed) {
+            updateSpeed(result.scrollbudSpeed);
+        }
+        if (result.scrollbudVisible !== undefined) {
+            updateVisibility(result.scrollbudVisible);
+        }
+    });
+}
