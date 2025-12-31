@@ -1,7 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     const speedInput = document.getElementById('defaultSpeed');
     const toggleWidget = document.getElementById('toggleWidget');
-    const saveButton = document.getElementById('saveSettings');
 
     // Load saved settings
     chrome.storage.sync.get(['scrollbudSpeed', 'scrollbudVisible'], (result) => {
@@ -12,8 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
         toggleWidget.checked = result.scrollbudVisible !== false;
     });
 
-    // Save settings
-    saveButton.addEventListener('click', () => {
+    function saveSettings() {
         const speed = parseFloat(speedInput.value);
         const visible = toggleWidget.checked;
 
@@ -21,11 +19,6 @@ document.addEventListener('DOMContentLoaded', () => {
             scrollbudSpeed: speed,
             scrollbudVisible: visible
         }, () => {
-            saveButton.textContent = 'Saved!';
-            setTimeout(() => {
-                saveButton.textContent = 'Save Settings';
-            }, 1500);
-
             // Notify active tab to update
             chrome.tabs.query({ active: true, currentWindow: true }, function (tabs) {
                 if (tabs[0] && tabs[0].id) {
@@ -39,5 +32,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
         });
-    });
+    }
+
+    // Autosave on changes
+    speedInput.addEventListener('input', saveSettings);
+    toggleWidget.addEventListener('change', saveSettings);
 });
