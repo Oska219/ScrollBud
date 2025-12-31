@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scrollbud Settings</title>
+  <style>
+    body {
+      width: 250px;
+      padding: 15px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f4f9;
+      color: #333;
+    }
+    h2 {
+      margin-top: 0;
+      color: #007bff;
+    }
+    .setting-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+    input[type="number"], select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    .shortcuts {
+      font-size: 0.85em;
+      color: #666;
+      background: #eee;
+      padding: 10px;
+      border-radius: 4px;
+    }
+    .shortcut-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <h2>Scrollbud</h2>
+  
+  <div class="setting-group">
+    <label for="defaultSpeed">Default Speed (px/s)</label>
+    <input type="number" id="defaultSpeed" value="50" min="1" step="1">
+  </div>
+
+  <div class="shortcuts">
+    <div class="shortcut-row"><span>Start/Stop:</span> <b>Space</b></div>
+    <div class="shortcut-row"><span>Slower:</span> <b>Ctrl + Up</b></div>
+    <div class="shortcut-row"><span>Faster:</span> <b>Ctrl + Down</b></div>
+    <div class="shortcut-row"><span>Exit:</span> <b>Esc</b></div>
+  </div>
+
+  <div class="setting-group" style="margin-top: 15px;">
+    <button id="saveSettings">Save Settings</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
